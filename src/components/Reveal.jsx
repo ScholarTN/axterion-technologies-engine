@@ -29,14 +29,17 @@ export default function Reveal({ children, delay = 0, as: Tag = "div", ...rest }
     return () => observer.disconnect();
   }, []);
 
+  const { className = "", ...props } = rest;
+
   return (
     <Tag
       ref={ref}
-      className={`reveal${visible ? " is-visible" : ""}`}
+      className={`${className} reveal${visible ? " is-visible" : ""}`.trim()}
       style={{ transitionDelay: `${delay}ms` }}
-      {...rest}
+      {...props}
     >
       {children}
     </Tag>
   );
+
 }
