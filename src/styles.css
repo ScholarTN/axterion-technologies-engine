@@ -1,6 +1,10 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Axterion design tokens + site styles (edit these two files) */
+@import "./styles/variables.css";
+@import "./styles/global.css";
+
 
 @custom-variant dark (&:is(.dark *));
 
