@@ -7,13 +7,21 @@
 export const company = {
   name: "AXTERION",
   tagline: "Engineering Intelligent Growth",
-  email: "hello@axterion.com",
+  email: "axterionhq@gmail.com",
+  whatsapp: [
+    { label: "+91 86996 80020", number: "918699680020" },
+    { label: "+91 75083 68723", number: "917508368723" },
+  ],
   location: "Harare, Zimbabwe",
   website: "www.axterion.com",
   websiteUrl: "https://www.axterion.com",
   founder: {
     name: "Thubalami Nkomazana",
     title: "Founder & CEO, Axterion",
+  },
+  cofounder: {
+    name: "Takudzwa Muzovaka",
+    title: "Co-Founder, Axterion",
   },
 };
 
@@ -22,18 +30,19 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
   { label: "Process", href: "#process" },
   { label: "Industries", href: "#industries" },
   { label: "About Us", href: "#founder" },
+  { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
 
 /** Social profiles — replace the `url` values with your real accounts. */
 export const socials = [
-  { label: "LinkedIn", url: "https://www.linkedin.com/" },
-  { label: "X", url: "https://x.com/" },
-  { label: "Instagram", url: "https://www.instagram.com/" },
-  { label: "YouTube", url: "https://www.youtube.com/" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/axterion/posts/?viewAsMember=true" },
+  { label: "Instagram", url: "https://www.instagram.com/axterionofficial/" },
+  { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61593336385393" },
 ];
 
 /** The three brand pillars shown under the hero. */
@@ -88,3 +97,6 @@ export const values = [
 
 export const founderMessage =
   "Axterion started with a simple frustration: too much technology is built fast and forgotten faster. We wanted to build differently — with precision, on solid foundations, meant to compound in value over years, not quarters. Every business we work with becomes part of that same standard.";
+
+export const cofounderMessage =
+  "We believe technology should do more than make a business look modern; it should make the business work better. We don't build technology for the sake of technology — we build systems that make businesses better. At Axterion, we focus on understanding the real problem first, then engineering solutions that are practical, intelligent, and built to create lasting value. Our ambition is not simply to deliver projects, but to become a trusted technology partner for the businesses and institutions we serve.";

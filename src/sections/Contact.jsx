@@ -22,6 +22,7 @@ const emptyForm = {
   service: "",
   budget: "",
   message: "",
+  website: "",
 };
 
 /** Client-side validation. Returns an object of { field: "error message" }. */
@@ -46,29 +47,44 @@ function validate(values) {
 export default function Contact() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setValues((previous) => ({ ...previous, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const sendEnquiry = async () => {
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    setSubmitted(false);
+    setStatus("");
 
     if (Object.keys(nextErrors).length > 0) return;
 
-    /**
-     * NOTE: no backend/email service is connected yet.
-     * To send this enquiry for real, replace the lines below with a request to
-     * your own endpoint or email service, e.g.:
-     *   await fetch("/api/enquiry", { method: "POST", body: JSON.stringify(values) })
-     */
-    console.info("Axterion enquiry (not sent — no backend configured):", values);
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+
+      if (!response.ok) throw new Error(result.error || "Unable to send enquiry.");
+
+      setStatus("Thank you — your enquiry has been sent. We’ll be in touch shortly.");
+      setValues(emptyForm);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Unable to send enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    sendEnquiry();
   };
 
   const field = (name) => `field${errors[name] ? " field--error" : ""}`;
@@ -113,6 +129,17 @@ export default function Contact() {
           <Reveal delay={120}>
             <form className="form" onSubmit={handleSubmit} noValidate>
               <div className="form__row">
+                <div className="field form__honeypot" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    tabIndex="-1"
+                    autoComplete="off"
+                    value={values.website}
+                    onChange={handleChange}
+                  />
+                </div>
                 <div className={field("name")}>
                   <label htmlFor="name">Name *</label>
                   <input
@@ -219,23 +246,14 @@ export default function Contact() {
                 {errors.message && <span className="field__error">{errors.message}</span>}
               </div>
 
-              <Button type="submit" variant="primary" withArrow>
-                Send Enquiry
+              <Button type="submit" variant="primary" withArrow disabled={isSubmitting}>
+                {isSubmitting ? "Sending..." : "Send Enquiry"}
               </Button>
 
-              {submitted && (
-                <p className="form__status" role="status">
-                  Your details passed validation, but no email service is connected yet, so
-                  nothing was sent. Please email us directly at{" "}
-                  <a href={`mailto:${company.email}`}>{company.email}</a> — or connect a backend
-                  in <code>src/sections/Contact.jsx</code>.
-                </p>
-              )}
-
               <p className="form__note">
-                * Required fields. This form is frontend-only for now — see the note in
-                <code> src/sections/Contact.jsx</code> to connect an email service.
+                * Required fields.
               </p>
+              {status && <p className="form__status" role="status">{status}</p>}
             </form>
           </Reveal>
         </div>

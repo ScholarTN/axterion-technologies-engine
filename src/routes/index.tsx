@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "Axterion",
           slogan: "Engineering Intelligent Growth",
-          email: "hello@axterion.com",
+          email: "axterionhq@gmail.com",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Harare",

@@ -1,31 +1,48 @@
-import Logo from "../components/Logo.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
-import { company, founderMessage } from "../data/site.js";
+import { cofounderMessage, company, founderMessage } from "../data/site.js";
 
 export default function FounderMessage() {
   return (
     <section className="section section--dark" id="founder">
-      <div className="container founder">
+      <div className="container">
         <Reveal>
-          <SectionTitle eyebrow="About Us" title="A Message From Our Founder" />
-          <div className="founder__portrait" style={{ marginTop: 34 }} aria-hidden="true">
-            <div style={{ color: "#fff", transform: "scale(2.6)", padding: "40px 0" }}>
-              <Logo showWord={false} />
-            </div>
-          </div>
+          <SectionTitle eyebrow="About Us" title="A Message From Our Founders" />
         </Reveal>
-
-        <Reveal delay={120}>
-          <span className="founder__mark" aria-hidden="true">
-            &ldquo;
-          </span>
-          <blockquote>{founderMessage}</blockquote>
-          <div className="founder__name">
-            <strong>{company.founder.name}</strong>
-            <span>{company.founder.title}</span>
-          </div>
-        </Reveal>
+        <div className="leadership-grid">
+          <Reveal delay={80}>
+            <article className="leadership-card">
+              <div className="leadership-card__placeholder" aria-hidden="true">
+                <span>AX</span>
+              </div>
+              <div className="leadership-card__content">
+                <span className="founder__mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>{founderMessage}</blockquote>
+                <div className="founder__name">
+                  <strong>{company.founder.name}</strong>
+                  <span>{company.founder.title}</span>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+          <Reveal delay={160}>
+            <article className="leadership-card leadership-card--reverse">
+              <img
+                className="leadership-card__portrait"
+                src="/takudzwa-muzovaka.png"
+                alt="Takudzwa Muzovaka, Co-Founder of Axterion"
+              />
+              <div className="leadership-card__content">
+                <span className="founder__mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>{cofounderMessage}</blockquote>
+                <div className="founder__name">
+                  <strong>{company.cofounder.name}</strong>
+                  <span>{company.cofounder.title}</span>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
