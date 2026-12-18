@@ -11,7 +11,6 @@ import WhyAxterion from "./sections/WhyAxterion.jsx";
 import Process from "./sections/Process.jsx";
 import Industries from "./sections/Industries.jsx";
 import FounderMessage from "./sections/FounderMessage.jsx";
-import Roadmap from "./sections/Roadmap.jsx";
 import Values from "./sections/Values.jsx";
 import Testimonials from "./sections/Testimonials.jsx";
 import CTA from "./sections/CTA.jsx";
@@ -38,7 +37,6 @@ export default function App() {
         <Process />
         <Industries />
         <FounderMessage />
-        <Roadmap />
         <Values />
         <Testimonials />
         <CTA />

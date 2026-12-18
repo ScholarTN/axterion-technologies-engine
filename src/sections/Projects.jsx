@@ -18,7 +18,7 @@ export default function Projects() {
             <Reveal key={project.number} delay={index * 90}>
               <article className="project-card">
                 <div className="project-card__visual" aria-hidden="true">
-                  <span>{project.number}</span>
+                  <span>{project.number} · {project.initials}</span>
                   <i />
                   <i />
                   <i />
@@ -28,8 +28,8 @@ export default function Projects() {
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <div className="project-card__outcome">
-                    <span>Outcome</span>
-                    <strong>{project.outcome}</strong>
+                    <span>Project focus</span>
+                    <strong>{project.focus}</strong>
                   </div>
                 </div>
               </article>

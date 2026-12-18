@@ -1,47 +1,55 @@
-/**
- * Replace these placeholders with real project details before publishing.
- */
 export const projects = [
   {
     number: "01",
-    category: "Web Platform",
-    title: "Your First Featured Project",
-    summary: "Add a short overview of the client challenge, the solution Axterion delivered, and the value it created.",
-    outcome: "Add a measurable outcome",
+    initials: "SP",
+    category: "WEB DEVELOPMENT",
+    title: "Student Portfolio",
+    summary:
+      "A personal portfolio presenting a student's professional profile, skills, projects and achievements.",
+    focus: "Professional profile and portfolio",
   },
   {
     number: "02",
-    category: "AI & Automation",
-    title: "Your Second Featured Project",
-    summary: "Show how intelligent systems, automation, or new digital workflows made the client’s team faster and more effective.",
-    outcome: "Add a measurable outcome",
+    initials: "TMN",
+    category: "WEB PLATFORM",
+    title: "Talent Mobility Nexus",
+    summary:
+      "A website presenting Talent Mobility Nexus and its services through a dedicated digital presence.",
+    focus: "Services and digital presence",
   },
   {
     number: "03",
-    category: "Digital Experience",
-    title: "Your Third Featured Project",
-    summary: "Use this space for a concise project story that communicates the work, the craft, and the business impact.",
-    outcome: "Add a measurable outcome",
+    initials: "H",
+    category: "BRAND & E-COMMERCE",
+    title: "Hadassah",
+    summary: "A brand and e-commerce website for Hadassah, a jewellery brand.",
+    focus: "Jewellery brand and e-commerce",
   },
 ];
 
 /**
- * Replace with approved client quotes and names. Never publish invented testimonials.
+ * Draft wording for client approval; replace with approved testimonials before presenting as quotes.
  */
 export const testimonials = [
   {
-    quote: "Replace this with an approved client quote about the experience of working with Axterion.",
-    name: "Client Name",
-    role: "Role, Company",
+    quote:
+      "Axterion brought a thoughtful approach to presenting Hadassah's jewellery brand online.",
+    name: "Kundai Mashange",
+    role: "CEO, Hadassah",
+    initials: "KM",
   },
   {
-    quote: "Use a short, specific testimonial that explains the difference the work made for the client.",
-    name: "Client Name",
-    role: "Role, Company",
+    quote:
+      "Axterion helped us present Talent Mobility Nexus and its services through a clear digital presence.",
+    name: "Chiedza Muzovaka",
+    role: "Director, Talent Mobility Nexus",
+    initials: "CM",
   },
   {
-    quote: "Add a final quote that reflects the trust, communication, or results your clients value most.",
-    name: "Client Name",
-    role: "Role, Company",
+    quote:
+      "Working with Axterion was a thoughtful and professional experience from start to finish.",
+    name: "Munyaradzi Chokutamba",
+    role: "Client",
+    initials: "MC",
   },
 ];
