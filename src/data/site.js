@@ -1,102 +1,115 @@
 /**
  * Company-wide information.
- * EDIT THIS FILE to change company name, tagline, contact details,
- * navigation links and social profiles.
+ * Edit this file to change contact details, navigation, social profiles
+ * and the company-level copy used on the home and about pages.
  */
 
 export const company = {
   name: "AXTERION",
   tagline: "Engineering Intelligent Growth",
   email: "axterionhq@gmail.com",
-  whatsapp: [
-    { label: "+91 86996 80020", number: "918699680020" },
-    { label: "+91 75083 68723", number: "917508368723" },
-  ],
+  whatsapp: { label: "+91 86996 80020", number: "918699680020" },
   location: "Harare, Zimbabwe",
-  website: "www.axterion.com",
-  websiteUrl: "https://www.axterion.com",
-  founder: {
-    name: "Thubalami Nkomazana",
-    title: "Founder & CEO, Axterion",
-  },
-  cofounder: {
-    name: "Takudzwa Muzovaka",
-    title: "Co-Founder, Axterion",
-  },
+  website: "axterionlabs.com",
+  /** Canonical origin. Used for canonical URLs, social previews and the sitemap. */
+  websiteUrl: "https://axterionlabs.com",
 };
 
-/** Main navigation links (each `href` points to a section id on the page). */
+export const whatsappUrl = `https://wa.me/${company.whatsapp.number}`;
+
+/** Main navigation. "Services" also opens a panel listing every service. */
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Industries", href: "#industries" },
-  { label: "About Us", href: "#founder" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", to: "/services" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
 ];
 
-/** Social profiles — replace the `url` values with your real accounts. */
 export const socials = [
-  { label: "LinkedIn", url: "https://www.linkedin.com/company/axterion/posts/?viewAsMember=true" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/axterion/" },
   { label: "Instagram", url: "https://www.instagram.com/axterionofficial/" },
   { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61593336385393" },
 ];
 
-/** The three brand pillars shown under the hero. */
-export const pillars = [
+export const processSteps = [
   {
-    title: "Precision",
-    text: "We are accurate, reliable, and detail-driven in everything we build.",
+    title: "Discover",
+    text: "We learn how the business runs, what constrains it, and what a successful result would be.",
   },
   {
-    title: "Foundation",
-    text: "We build solid, scalable, and secure systems businesses can depend on.",
+    title: "Design",
+    text: "We set out the architecture, user experience and technical approach, and agree them with you.",
   },
   {
-    title: "Transformation",
-    text: "We turn ideas into intelligent solutions that create lasting impact.",
+    title: "Build",
+    text: "We work in short cycles with regular reviews, so progress is visible throughout.",
+  },
+  {
+    title: "Deploy",
+    text: "We release software that has been tested and documented for the people who will run it.",
+  },
+  {
+    title: "Support",
+    text: "We monitor, maintain and improve the system as the business around it changes.",
   },
 ];
 
-export const visionMission = {
-  vision:
-    "To become a lasting global technology company — one that starts by solving today's problems in AI, software, and digital infrastructure, and grows into the platforms, products, and ventures that shape tomorrow's.",
-  mission:
-    "To engineer intelligent, dependable technology for businesses of every size — combining AI, thoughtful design, and solid engineering to help our clients work smarter, move faster, and grow with confidence.",
-};
+export const vision =
+  "To become a lasting global technology company: one that begins with today’s problems in AI, software and digital infrastructure, and grows into the platforms, products and ventures that follow from them.";
+
+export const mission =
+  "To engineer intelligent, dependable technology for businesses of every size, combining AI, thoughtful design and solid engineering so that our clients can work better and grow with confidence.";
 
 export const differentiators = [
   {
-    title: "Built to Last, Not Just to Ship",
-    text: "We think in years, not sprints — every system we build is designed to remain solid as your business scales.",
+    title: "Built to be maintained",
+    text: "Clear architecture, documentation and tests matter most in year three, when the original brief has changed. We plan for that from the start.",
   },
   {
-    title: "AI-Native, Not AI-Bolted-On",
-    text: "Intelligence is designed into our solutions from the start, not added as an afterthought.",
+    title: "AI designed in, or left out",
+    text: "Where AI improves a system, we design for it at the outset. Where a simpler tool will do the job, we recommend the simpler tool.",
   },
   {
-    title: "One Partner, Full Stack",
-    text: "Strategy, design, engineering, and automation under one roof.",
+    title: "One accountable team",
+    text: "Strategy, design, engineering and automation sit together, so decisions are not lost between suppliers.",
   },
   {
-    title: "Global Standard, Personal Attention",
-    text: "Enterprise-grade rigor, delivered with the responsiveness and care of a dedicated partner.",
+    title: "Direct access",
+    text: "You speak to the people doing the work, and you hear about problems from us first.",
   },
 ];
 
 export const values = [
-  { title: "Precision", text: "We sweat the details others skip. Accuracy and reliability are non-negotiable." },
-  { title: "Integrity", text: "We do what we say we'll do, and we're honest when something isn't working." },
-  { title: "Ownership", text: "We treat every client's problem as our own, end to end." },
-  { title: "Curiosity", text: "We stay close to what's next in technology, so our clients don't have to." },
+  { title: "Precision", text: "Accuracy and reliability are requirements, not finishing touches." },
+  {
+    title: "Integrity",
+    text: "We do what we say we will do, and we say so when something is not working.",
+  },
+  { title: "Ownership", text: "We treat a client’s problem as our own, from start to finish." },
+  {
+    title: "Curiosity",
+    text: "We study what is changing in technology so our advice stays current.",
+  },
   { title: "Longevity", text: "We build for the next ten years, not the next release cycle." },
 ];
 
-export const founderMessage =
-  "Axterion started with a simple frustration: too much technology is built fast and forgotten faster. We wanted to build differently — with precision, on solid foundations, meant to compound in value over years, not quarters. Every business we work with becomes part of that same standard.";
-
-export const cofounderMessage =
-  "We believe technology should do more than make a business look modern; it should make the business work better. We don't build technology for the sake of technology — we build systems that make businesses better. At Axterion, we focus on understanding the real problem first, then engineering solutions that are practical, intelligent, and built to create lasting value. Our ambition is not simply to deliver projects, but to become a trusted technology partner for the businesses and institutions we serve.";
+/**
+ * Leadership. `portrait` is optional; leave it as null until a photograph is available.
+ */
+export const leadership = [
+  {
+    name: "Scholar Thubalami Nkomazana",
+    title: "Founder & CEO",
+    portfolio: "https://scholartn.github.io/Scholar-Thubalami-Nkomazana/",
+    portrait: "/images/scholar-thubalami-nkomazana",
+    statement:
+      "Axterion started with a simple frustration: too much technology is built fast and forgotten faster. We wanted to build differently — with precision, on solid foundations, meant to compound in value over years, not quarters. Every business we work with becomes part of that same standard.",
+  },
+  {
+    name: "Takudzwa Muzovaka",
+    title: "Co-Founder",
+    portfolio: "https://takudzwamuzovaka.vercel.app/",
+    portrait: "/images/takudzwa-muzovaka",
+    statement:
+      "We believe technology should do more than make a business look modern; it should make the business work better. We don’t build technology for the sake of technology — we build systems that make businesses better. At Axterion, we focus on understanding the real problem first, then engineering solutions that are practical, intelligent, and built to create lasting value. Our ambition is not simply to deliver projects, but to become a trusted technology partner for the businesses and institutions we serve.",
+  },
+];

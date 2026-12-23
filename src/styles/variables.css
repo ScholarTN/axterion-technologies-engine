@@ -1,51 +1,48 @@
 /**
- * DESIGN TOKENS
- * Change colours, fonts, spacing and radii here — everything else uses these.
+ * Design tokens. Colours, type, spacing and motion are set here and used everywhere else.
  */
-
 :root {
   /* Brand colours */
   --navy: #0b1f3a;
   --navy-deep: #071528;
+  --navy-raised: #142e52;
   --blue: #1166ff;
-  --blue-soft: #4f8cff;
+  --blue-dark: #0b57e0;
+  --blue-soft: #7aa8ff;
   --gray: #6b7280;
   --light-gray: #e5e7eb;
   --off-white: #f8fafc;
   --white: #ffffff;
 
   /* Semantic */
-  --bg: var(--white);
-  --bg-alt: var(--off-white);
-  --bg-dark: var(--navy);
   --text: var(--navy);
-  --text-muted: var(--gray);
-  --text-on-dark: #eaf0fa;
-  --text-on-dark-muted: #9fb0c9;
-  --border: var(--light-gray);
-  --border-dark: rgba(255, 255, 255, 0.12);
+  --text-muted: #566072;
+  --text-on-navy: #b6c3d8;
+  --rule: #d5dae2;
+  --rule-on-navy: rgb(255 255 255 / 0.2);
+  --error: #b42318;
 
   /* Typography */
   --font-heading: "Poppins", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --fs-display: clamp(2.6rem, 6vw, 4.6rem);
-  --fs-h2: clamp(2rem, 3.6vw, 3rem);
-  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --font-quote: "Playfair Display", Georgia, serif;
+  --fs-display: clamp(2.75rem, 7.2vw, 6.25rem);
+  --fs-h1: clamp(2.375rem, 5.2vw, 4.5rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.625rem);
+  --fs-h3: clamp(1.25rem, 1.7vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1.5vw, 1.375rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
-  --lh-tight: 1.08;
-  --lh-body: 1.7;
 
   /* Layout */
-  --container: 1200px;
-  --container-wide: 1440px;
-  --section-y: clamp(72px, 9vw, 130px);
-  --radius: 10px;
-  --radius-lg: 16px;
+  --container: 1360px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --section-y: clamp(72px, 9.5vw, 144px);
+  --header-h: 76px;
+  --radius: 2px;
 
-  /* Effects */
-  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06);
-  --shadow-md: 0 18px 40px -22px rgba(11, 31, 58, 0.35);
-  --shadow-blue: 0 20px 50px -24px rgba(17, 102, 255, 0.55);
-  --transition: 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 180ms var(--ease);
+  --slow: 700ms var(--ease);
 }

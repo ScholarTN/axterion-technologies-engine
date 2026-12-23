@@ -1,16 +1,31 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+// This preset already registers TanStack Start, React, Tailwind, tsconfig paths and Nitro.
+// Do not add those plugins again here: duplicates break the build.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+type PresetNitroOptions = Exclude<
+  NonNullable<Parameters<typeof defineConfig>[0]>["nitro"],
+  boolean | undefined
+>;
+
+// The preset passes every Nitro option through, but its types only list a few of them.
+const nitro = {
+  preset: "vercel",
+  routeRules: {
+    "/**": {
+      headers: {
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      },
+    },
+    "/fonts/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
+  },
+} as PresetNitroOptions;
+
 export default defineConfig({
-  nitro: { preset: "vercel" },
+  nitro,
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
+    // Use src/server.ts, which wraps the bundled server entry with error handling.
     server: { entry: "server" },
   },
 });

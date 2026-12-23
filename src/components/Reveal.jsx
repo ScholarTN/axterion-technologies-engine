@@ -1,45 +1,40 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * Fades content up when it scrolls into view.
- * Usage: <Reveal delay={100}><YourContent /></Reveal>
+ * Eases content in the first time it is scrolled to.
+ * Content is visible in the server-rendered HTML and is only hidden once the
+ * script knows it sits below the fold, so nothing depends on JavaScript.
  */
-export default function Reveal({ children, delay = 0, as: Tag = "div", ...rest }) {
+export default function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return undefined;
-    }
+    if (!element || typeof IntersectionObserver === "undefined") return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (element.getBoundingClientRect().top < window.innerHeight) return undefined;
+
+    element.classList.add("is-waiting");
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        // Also release anything already scrolled past, e.g. after an anchor jump.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          element.classList.remove("is-waiting");
+          observer.disconnect();
+        }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      element.classList.remove("is-waiting");
+    };
   }, []);
 
-  const { className = "", ...props } = rest;
-
   return (
-    <Tag
-      ref={ref}
-      className={`${className} reveal${visible ? " is-visible" : ""}`.trim()}
-      style={{ transitionDelay: `${delay}ms` }}
-      {...props}
-    >
+    <Tag ref={ref} className={`reveal ${className}`.trim()} {...rest}>
       {children}
     </Tag>
   );
-
 }

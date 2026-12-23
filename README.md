@@ -1,135 +1,95 @@
-# Axterion — Corporate Website
+# Axterion website
 
-Single-page corporate website for **Axterion** (Harare, Zimbabwe) —
-_Engineering Intelligent Growth_.
+The corporate website of **Axterion** (Harare, Zimbabwe), _Engineering Intelligent Growth_.
 
-Built with React + Vite. Styling is plain CSS (no Tailwind classes are used in
-the Axterion components), and all content lives in simple JavaScript data files.
+Built with React, TanStack Start (server-rendered, file-based routing) and Vite, and deployed
+to Vercel. Styling is plain CSS driven by design tokens.
 
----
-
-## 1. Install & run
+## Run it
 
 ```bash
 npm install
-npm run dev      # start the dev server
-npm run build    # production build
-npm run preview  # preview the production build
+npm run dev        # development server
+npm run build      # production build, written to .vercel/output
+npm run lint
+npm run typecheck
 ```
 
-Then open the URL printed in the terminal.
+`npm run preview` does not support the Vercel build preset. Use `npm run dev` locally and a
+Vercel preview deployment to check a production build.
 
----
+The project uses npm. If you change dependencies, also run `bun install --lockfile-only` so that
+`bun.lock` stays in step with `package-lock.json`.
 
-## 2. Project structure
+## Structure
 
 ```
 src/
-  App.jsx                 # the page — reorder/remove sections here
-  components/             # small reusable pieces
-    Navbar.jsx  Footer.jsx  Button.jsx  SectionTitle.jsx
-    ServiceCard.jsx  IndustryCard.jsx  ProcessStep.jsx
-    Logo.jsx  Icon.jsx  NetworkVisual.jsx  Reveal.jsx
-  sections/               # one file per page section
-    Hero.jsx  Pillars.jsx  About.jsx  VisionMission.jsx  Services.jsx
-    AISection.jsx  WhyAxterion.jsx  Process.jsx  Industries.jsx
-    FounderMessage.jsx  Roadmap.jsx  Values.jsx  CTA.jsx  Contact.jsx
-  data/                   # ALL editable content
-    site.js  services.js  industries.js  process.js  roadmap.js
-  styles/
-    variables.css         # colours, fonts, spacing
-    global.css            # all layout and component styles
-  routes/index.tsx        # page entry + SEO tags (title, description, og:)
-public/
-  assets/                 # put your images/logo here
+  routes/       one file per URL: metadata, structured data, and the view it renders
+  views/        page content and composition
+  components/   shared pieces (header, footer, sections, lists, contact form)
+  data/         editable content
+  styles/       fonts.css, variables.css (design tokens), global.css
+  lib/          SEO helper and server error handling
+public/         fonts, images, icons, social preview image, robots.txt
+docs/           internal notes, not published
 ```
 
----
+| Page             | Route               | View                          |
+| ---------------- | ------------------- | ----------------------------- |
+| Home             | `/`                 | `src/views/Home.jsx`          |
+| Services         | `/services`         | `src/views/Services.jsx`      |
+| Service detail   | `/services/<id>`    | `src/views/ServiceDetail.jsx` |
+| Work             | `/work`             | `src/views/Work.jsx`          |
+| About            | `/about`            | `src/views/About.jsx`         |
+| Contact          | `/contact`          | `src/views/Contact.jsx`       |
+| Contact endpoint | `POST /api/contact` | `src/routes/api.contact.ts`   |
+| Sitemap          | `/sitemap.xml`      | `src/routes/sitemap[.]xml.ts` |
 
-## 3. Where to edit what
+Links to sections of the earlier single-page site (for example `/#contact`) are redirected in
+`src/routes/index.tsx`.
 
-| I want to change...                                    | Edit this file |
-| ------------------------------------------------------ | -------------- |
-| Company name, tagline, email, location, website         | `src/data/site.js` (`company`) |
-| Navigation links                                        | `src/data/site.js` (`navLinks`) |
-| Social links                                            | `src/data/site.js` (`socials`) |
-| Brand pillars, vision, mission, values, differentiators | `src/data/site.js` |
-| Founder name, title and message                         | `src/data/site.js` (`company.founder`, `founderMessage`) |
-| Services and their bullet lists                         | `src/data/services.js` |
-| Industries                                              | `src/data/industries.js` |
-| Process steps                                           | `src/data/process.js` |
-| Road-ahead / future divisions                           | `src/data/roadmap.js` |
-| Colours, fonts, spacing, radii                          | `src/styles/variables.css` |
-| Layout and component styles                             | `src/styles/global.css` |
-| Page title / meta description / Open Graph              | `src/routes/index.tsx` |
+## Graphics
 
-### Add a new service
+- `src/lib/tower.js` draws the Axterion mark as a 3D structure in WebGL, without a library. It is
+  loaded after the page is interactive, pauses off screen, and shows a still frame to visitors who
+  prefer reduced motion. `Tower.jsx` falls back to the flat mark where WebGL is unavailable.
+- `ProcessBuild.jsx` ties the same structure to scrolling, one build stage per process step.
+- `ServiceVisual.jsx` and `ProjectCover.jsx` hold the service diagrams and project covers. Their
+  movement is CSS, in `src/styles/visuals.css`. The diagrams are illustrative, not client data.
 
-Open `src/data/services.js`, copy an existing object, and change the fields:
+## Edit content
 
-```js
-{
-  id: "cloud-hosting",          // used as the anchor link (#cloud-hosting)
-  number: "06",
-  title: "Cloud & Hosting",
-  description: "One or two sentences describing the service.",
-  items: ["Point one", "Point two"],
-  cta: "Explore Cloud & Hosting",
-}
-```
+| To change                                                      | Edit                       |
+| -------------------------------------------------------------- | -------------------------- |
+| Contact details, navigation, social links, process, leadership | `src/data/site.js`         |
+| Services                                                       | `src/data/services.js`     |
+| Sectors                                                        | `src/data/industries.js`   |
+| Projects                                                       | `src/data/projects.js`     |
+| Colours, type sizes, spacing, motion                           | `src/styles/variables.css` |
 
-It appears automatically in the Services section, the footer, and the contact
-form's "Service Needed" dropdown.
+- **Add a service:** copy an entry in `services.js` and give it a new `id`. Its page, navigation
+  links, sitemap entry and contact-form option follow automatically.
+- **Link a project:** set its `url` in `projects.js`.
+- **Add a project screenshot:** save `name-800.webp`, `name-1600.webp` and `name-2400.webp` (16:10) in
+  `public/images/work`, then set `image` on the project. Without one, its drawn `cover` is shown.
+- **Add a case study:** give a project an `id` and a `study`. Its page at `/work/<id>` and its sitemap
+  entry follow automatically.
+- **Add a leadership portrait:** save `name-480.webp`, `name-900.webp` and `name-480.jpg` (4:5) in
+  `public/images`, then set `portrait: "/images/name"` in `site.js`.
+- **Change the domain:** update `websiteUrl` in `site.js` and the sitemap line in
+  `public/robots.txt`.
+- **Testimonials:** publish only wording the contributor has approved. See
+  `docs/pending-testimonials.md`.
 
-### Change navigation
+## Contact form
 
-Edit `navLinks` in `src/data/site.js`. Each `href` must match the `id` of a
-section (the `id` is on the `<section>` element in each file in `src/sections/`).
+The form posts to `/api/contact`, which sends the enquiry through [Resend](https://resend.com).
+Set these in the hosting provider's environment settings and never commit real values:
 
-### Change colours or fonts
+| Variable            | Purpose                                       |
+| ------------------- | --------------------------------------------- |
+| `RESEND_API_KEY`    | Resend API key                                |
+| `RESEND_FROM_EMAIL` | Sender address on a domain verified in Resend |
 
-Everything is defined once at the top of `src/styles/variables.css`:
-
-```css
---navy: #0b1f3a;
---blue: #1166ff;
---font-heading: "Poppins", "Inter", system-ui, sans-serif;
-```
-
-The Google Fonts link lives in `src/routes/__root.tsx`.
-
-### Replace images / the logo
-
-There are no stock photos — the hero, AI and about visuals are SVGs drawn in
-`src/components/NetworkVisual.jsx`.
-
-The logo is a temporary SVG in `src/components/Logo.jsx`. To use the official
-file, save it to `public/assets/axterion-logo.svg` and swap the `<svg>` for:
-
-```jsx
-<img className="logo__mark" src="/assets/axterion-logo.svg" alt="Axterion logo" />
-```
-
----
-
-## 4. Contact form
-
-The form in `src/sections/Contact.jsx` validates on the client and does **not**
-send email — no backend is connected. To connect one, replace the
-`console.info(...)` line in `handleSubmit` with a request to your endpoint or
-email service (e.g. Formspree, Resend, or your own API).
-
----
-
-## 5. Deploy
-
-Run `npm run build` and deploy the generated output with any modern host
-(Lovable's Publish button, Netlify, Vercel, Cloudflare Pages).
-
----
-
-## 6. Accessibility & motion
-
-Semantic HTML, labelled form fields, visible focus states, a skip link and
-keyboard-friendly navigation are built in. All animations are disabled
-automatically for visitors with `prefers-reduced-motion: reduce`.
+Without them the form tells the visitor to use email instead.

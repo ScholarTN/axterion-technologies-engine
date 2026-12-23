@@ -1,5 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import Logo from "./Logo.jsx";
-import { company, navLinks, socials } from "../data/site.js";
+import { company, navLinks, socials, whatsappUrl } from "../data/site.js";
 import { services } from "../data/services.js";
 
 export default function Footer() {
@@ -7,58 +8,64 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
-          <div>
-            <Logo />
-            <p className="footer__tagline">{company.tagline}</p>
+          <div className="footer__brand">
+            <Link to="/" aria-label="Axterion home">
+              <Logo />
+            </Link>
+            <p>{company.tagline}</p>
           </div>
 
-          <div>
-            <h4>Navigate</h4>
-            <ul>
-              {navLinks
-                .filter((link) => link.href !== "#home")
-                .map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4>Services</h4>
+          <nav aria-labelledby="footer-services">
+            <h2 id="footer-services">Services</h2>
             <ul>
               {services.map((service) => (
                 <li key={service.id}>
-                  <a href={`#${service.id}`}>{service.title}</a>
+                  <Link to="/services/$serviceId" params={{ serviceId: service.id }}>
+                    {service.title}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+
+          <nav aria-labelledby="footer-company">
+            <h2 id="footer-company">Company</h2>
+            <ul>
+              {[...navLinks, { label: "Contact", to: "/contact" }].map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div>
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li>
                 <a href={`mailto:${company.email}`}>{company.email}</a>
               </li>
-              <li>{company.location}</li>
               <li>
-                <a href={company.websiteUrl}>{company.website}</a>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                  WhatsApp {company.whatsapp.label}
+                </a>
               </li>
+              <li>{company.location}</li>
             </ul>
           </div>
         </div>
 
-        <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} Axterion. All rights reserved.</span>
-          <div className="footer__socials">
+        <div className="footer__base">
+          <p>© {new Date().getFullYear()} Axterion. All rights reserved.</p>
+          <ul>
             {socials.map((social) => (
-              <a key={social.label} href={social.url} target="_blank" rel="noreferrer">
-                {social.label}
-              </a>
+              <li key={social.label}>
+                <a href={social.url} target="_blank" rel="noreferrer">
+                  {social.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </footer>

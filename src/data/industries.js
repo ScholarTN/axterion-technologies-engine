@@ -1,33 +1,27 @@
-/** Industries section content. */
+/** Sectors shown on the services page. */
 export const industries = [
   {
-    title: "Logistics & Operations",
-    description: "Fleet, dispatch, and operations software built for real-time complexity.",
-    icon: "route",
+    title: "Logistics & operations",
+    text: "Fleet, dispatch and operations software for work that changes by the hour.",
   },
   {
-    title: "Financial Services",
-    description: "Secure, compliant systems for organizations that can't afford downtime.",
-    icon: "shield",
+    title: "Financial services",
+    text: "Systems designed around access control, audit trails and availability.",
   },
   {
-    title: "Healthcare & Wellness",
-    description: "Reliable, privacy-conscious digital products for sensitive workflows.",
-    icon: "pulse",
+    title: "Healthcare & wellness",
+    text: "Digital products that handle sensitive information with appropriate care.",
   },
   {
-    title: "Retail & E-Commerce",
-    description: "Customer-facing platforms engineered for scale and performance.",
-    icon: "cart",
+    title: "Retail & e-commerce",
+    text: "Storefronts and customer platforms that stay quick under load.",
   },
   {
-    title: "Startups & Scale-ups",
-    description: "MVPs and platforms built to grow with you, not be rebuilt at Series A.",
-    icon: "rocket",
+    title: "Startups & scale-ups",
+    text: "First versions with an architecture that later versions can build on.",
   },
   {
     title: "Enterprise",
-    description: "Large-scale digital transformation and AI adoption initiatives.",
-    icon: "building",
+    text: "Digital transformation and AI adoption across teams and existing systems.",
   },
 ];
