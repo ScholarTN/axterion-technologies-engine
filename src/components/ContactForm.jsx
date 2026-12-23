@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "./Arrow.jsx";
 import { company } from "../data/site.js";
 import { findService, services } from "../data/services.js";
+import { isStaticPreview } from "../lib/site-build";
 
 const budgets = [
   "Under $2,000",
@@ -42,6 +43,23 @@ function validate(values) {
   return errors;
 }
 
+/** The enquiry as a ready-to-send email, for the preview without a server. */
+function enquiryEmail(values) {
+  const lines = [
+    ["Name", values.name],
+    ["Company", values.companyName],
+    ["Email", values.email],
+    ["Phone", values.phone],
+    ["Service", values.service],
+    ["Budget", values.budget],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+  const subject = encodeURIComponent(`Website enquiry: ${values.service}`);
+  const body = encodeURIComponent(`${lines.join("\r\n")}\r\n\r\n${values.message.trim()}`);
+  return `mailto:${company.email}?subject=${subject}&body=${body}`;
+}
+
 /** Label, control and error message. `control` receives the shared props. */
 function Field({ name, label, required, error, children }) {
   return (
@@ -61,14 +79,17 @@ function Field({ name, label, required, error, children }) {
 }
 
 export default function ContactForm({ serviceId }) {
-  const [values, setValues] = useState(() => ({
-    ...emptyForm,
-    service: findService(serviceId)?.title ?? "",
-  }));
+  const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: "idle", message: "" });
   const formRef = useRef(null);
   const sending = status.state === "sending";
+
+  // After mounting, because a prerendered page does not know which service was linked.
+  useEffect(() => {
+    const service = findService(serviceId)?.title;
+    if (service) setValues((previous) => ({ ...previous, service }));
+  }, [serviceId]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -86,6 +107,15 @@ export default function ContactForm({ serviceId }) {
     if (firstInvalid) {
       setStatus({ state: "idle", message: "" });
       formRef.current?.elements.namedItem(firstInvalid)?.focus();
+      return;
+    }
+
+    if (isStaticPreview) {
+      window.location.href = enquiryEmail(values);
+      setStatus({
+        state: "sent",
+        message: `Your email app should open with the enquiry. Press send there to finish, or write to ${company.email}.`,
+      });
       return;
     }
 

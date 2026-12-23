@@ -82,6 +82,16 @@ Links to sections of the earlier single-page site (for example `/#contact`) are 
 - **Testimonials:** publish only wording the contributor has approved. See
   `docs/pending-testimonials.md`.
 
+## Preview on GitHub Pages
+
+Every push to `main` publishes a preview through `.github/workflows/pages.yml`. Turn it on once, under
+**Settings > Pages > Source: GitHub Actions**.
+
+`npm run build:pages` writes the same files to `dist/client`; set `PAGES_BASE` to the path the site is
+served from. GitHub Pages has no server, so in the preview the contact form opens the visitor's email
+app, the security headers are not sent, and search engines are asked not to index it. Production needs
+a host that runs the server build.
+
 ## Contact form
 
 The form posts to `/api/contact`, which sends the enquiry through [Resend](https://resend.com).

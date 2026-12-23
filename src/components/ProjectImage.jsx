@@ -1,9 +1,10 @@
 import ProjectCover from "./ProjectCover.jsx";
+import { asset } from "../lib/site-build";
 
 /** A project screenshot (16:10). `image.widths` lists the saved sizes if they differ. */
 export function Screenshot({ image, sizes = "(max-width: 900px) 100vw, 1200px" }) {
   const widths = image.widths ?? [800, 1600, 2400];
-  const file = (width) => `/images/work/${image.name}-${width}.webp`;
+  const file = (width) => asset(`/images/work/${image.name}-${width}.webp`);
   return (
     <img
       className="screenshot"

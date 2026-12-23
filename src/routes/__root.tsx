@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import { absoluteUrl } from "../lib/seo";
+import { asset, isStaticPreview } from "../lib/site-build";
 
 const socialImage = absoluteUrl("/og-axterion.png");
 
@@ -21,6 +22,8 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      // The preview must not compete with the real site in search results.
+      ...(isStaticPreview ? [{ name: "robots", content: "noindex" }] : []),
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Axterion | Engineering Intelligent Growth" },
       { name: "theme-color", content: "#0B1F3A" },
@@ -37,15 +40,15 @@ export const Route = createRootRoute({
     links: [
       ...["inter-latin-wght-normal", "poppins-latin-500-normal"].map((font) => ({
         rel: "preload",
-        href: `/fonts/${font}.woff2`,
+        href: asset(`/fonts/${font}.woff2`),
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous" as const,
       })),
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-      { rel: "icon", href: "/axterion-icon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: asset("/favicon.ico"), sizes: "32x32" },
+      { rel: "icon", href: asset("/axterion-icon.svg"), type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: asset("/apple-touch-icon.png") },
     ],
   }),
   shellComponent: RootShell,
@@ -136,7 +139,7 @@ function RootError({ error, reset }: ErrorComponentProps) {
           >
             Try again
           </button>
-          <a className="btn btn--on-navy" href="/">
+          <a className="btn btn--on-navy" href={asset("/")}>
             Go to the homepage
           </a>
         </div>

@@ -22,9 +22,23 @@ const nitro = {
   },
 } as PresetNitroOptions;
 
+// Set by scripts/build-pages.mjs: write plain files for GitHub Pages instead of a Vercel server.
+const pagesBase = process.env["PAGES_BASE"];
+
 export default defineConfig({
-  nitro,
+  nitro: pagesBase ? false : nitro,
+  ...(pagesBase && { vite: { base: pagesBase } }),
   tanstackStart: {
+    ...(pagesBase && {
+      router: { basepath: pagesBase },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+        // Links such as /contact?service=… are the same file as /contact.
+        filter: ({ path }: { path: string }) => !path.includes("?"),
+      },
+    }),
     // Use src/server.ts, which wraps the bundled server entry with error handling.
     server: { entry: "server" },
   },
